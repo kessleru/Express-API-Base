@@ -1,8 +1,10 @@
 # 🧱 Express API Base
 
-> A base sólida para começar qualquer API web: clona, renomeia e constrói em cima.
+> Minha base pessoal para começar projetos web: clona, renomeia e constrói em cima.
 
-O **Express API Base** é um ponto de partida em **Express 5 + TypeScript** com as coisas chatas já resolvidas — validação, docs, logs, testes, segurança, Docker e CI. A ideia é que cada projeto novo comece daqui, sem repetir a mesma configuração toda vez.
+Este repositório é de **uso pessoal**. Aqui eu deixo pronta toda a estrutura que uso nos meus projetos, com o que eu considero as melhores práticas de hoje. Conforme eu aprendo algo melhor, atualizo a base.
+
+O **Express API Base** é um ponto de partida em **Express 5 + TypeScript** com as coisas chatas já resolvidas: validação, docs, logs, testes, segurança, Docker e CI. Assim, cada projeto novo começa daqui, sem repetir a mesma configuração toda vez.
 
 ## ✨ O que já vem pronto
 
