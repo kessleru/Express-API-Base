@@ -1,119 +1,104 @@
-# 🚀 Express TypeScript Boilerplate 2025
+# 🧱 Express API Base
 
-[![CI](https://github.com/edwinhern/express-typescript/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/edwinhern/express-typescript-2024/actions/workflows/ci.yml)
+> A base sólida para começar qualquer API web: clona, renomeia e constrói em cima.
 
-```code
-Hey There! 🙌
-🤾 that ⭐️ button if you like this boilerplate.
+O **Express API Base** é um ponto de partida em **Express 5 + TypeScript** com as coisas chatas já resolvidas — validação, docs, logs, testes, segurança, Docker e CI. A ideia é que cada projeto novo comece daqui, sem repetir a mesma configuração toda vez.
+
+## ✨ O que já vem pronto
+
+| Área | Ferramenta |
+| --- | --- |
+| Servidor HTTP | [Express 5](https://expressjs.com/) |
+| Linguagem | TypeScript, rodando com `tsx` em dev e compilado com `tsup` |
+| Validação | [Zod](https://zod.dev/) — inclusive das variáveis de ambiente |
+| Documentação da API | OpenAPI gerado a partir dos schemas Zod + Swagger UI |
+| Segurança | Helmet, CORS e rate limit (`express-rate-limit`) |
+| Logs | `pino` + `pino-http` (com `pino-pretty` em dev) |
+| Testes | Vitest + Supertest, com cobertura |
+| Lint e formatação | [Biome](https://biomejs.dev/) |
+| Deploy | Dockerfile multi-stage |
+| Automação | GitHub Actions (CI) e Renovate (atualização de dependências) |
+
+## 🚀 Começando
+
+Requisitos: **Node.js 23** e **pnpm 10** (versões em `.tool-versions`).
+
+```bash
+git clone https://github.com/kessleru/JWT-Express-Mongo.git meu-projeto
+cd meu-projeto
+pnpm install
+cp .env.template .env
+pnpm start:dev
 ```
 
-## 🌟 Introduction
+A API sobe em `http://localhost:8080` e a documentação interativa fica na raiz (`/`). O JSON do OpenAPI está em `/swagger.json`.
 
-Welcome to Express TypeScript Boilerplate 2025 – a simple and ready-to-use starting point for building backend web services with Express.js and TypeScript.
+## 📜 Scripts
 
-## 💡 Why We Made This
+| Comando | O que faz |
+| --- | --- |
+| `pnpm start:dev` | Sobe o servidor em modo watch |
+| `pnpm build` | Checa tipos e gera o build em `dist/` |
+| `pnpm start:prod` | Roda o build (use `NODE_ENV="production"`) |
+| `pnpm test` | Roda os testes |
+| `pnpm test:cov` | Roda os testes com relatório de cobertura |
+| `pnpm check` | Lint e formatação com Biome (corrige o que puder) |
 
-This starter kit helps you:
+## ⚙️ Variáveis de ambiente
 
-- ✨ Start new projects faster
-- 📊 Write clean, consistent code
-- ⚡ Build things quickly
-- 🛡️ Follow best practices for security and testing
+Todas são validadas com Zod em `src/common/utils/envConfig.ts`: um valor inválido impede a aplicação de subir. Se a variável não existir, vale o padrão do código.
 
-## 🚀 What's Included
+| Variável | No `.env.template` | Padrão no código | Descrição |
+| --- | --- | --- | --- |
+| `NODE_ENV` | `development` | `production` | `development`, `production` ou `test` |
+| `PORT` | `8080` | `8080` | Porta do servidor |
+| `HOST` | `localhost` | `localhost` | Host do servidor |
+| `CORS_ORIGIN` | `http://localhost:8080` | `http://localhost:8080` | Origem permitida no CORS |
+| `COMMON_RATE_LIMIT_WINDOW_MS` | `1000` | `1000` | Janela do rate limit (ms) |
+| `COMMON_RATE_LIMIT_MAX_REQUESTS` | `20` | `1000` | Máximo de requisições por janela, por IP |
 
-- 📁 Well-organized folders: Files grouped by feature so you can find things easily
-- 💨 Fast development: Quick code running with `tsx` and error checking with `tsc`
-- 🌐 Latest Node.js: Uses the newest stable Node.js version from `.tool-versions`
-- 🔧 Safe settings: Environment settings checked with Zod to prevent errors
-- 🔗 Short import paths: Clean code with easy imports using path shortcuts
-- 🔄 Auto-updates: Keeps dependencies up-to-date with Renovate
-- 🔒 Better security: Built-in protection with Helmet and CORS settings
-- 📊 Easy tracking: Built-in logging with `pino-http`
-- 🧪 Ready-to-test: Testing tools with Vitest and Supertest already set up
-- ✅ Clean code: Consistent coding style with `Biomejs`
-- 📃 Standard responses: Unified API responses using `ServiceResponse`
-- 🐳 Easy deployment: Ready for Docker containers
-- 📝 Input checking: Request validation using Zod
-- 🧩 API browser: Interactive API docs with Swagger UI
+## 📁 Estrutura
 
-## 🛠️ Getting Started
+O código é organizado **por feature**: cada recurso da API mora na sua própria pasta, com rota, controller, service, repositório e testes juntos.
 
-### Video Demo
-
-For a visual guide, watch the [video demo](https://github.com/user-attachments/assets/b1698dac-d582-45a0-8d61-31131732b74e) to see the setup and running of the project.
-
-### Step-by-Step Guide
-
-#### Step 1: 🚀 Initial Setup
-
-- Clone the repository: `git clone https://github.com/edwinhern/express-typescript.git`
-- Navigate: `cd express-typescript`
-- Install dependencies: `pnpm install`
-
-#### Step 2: ⚙️ Environment Configuration
-
-- Create `.env`: Copy `.env.template` to `.env`
-- Update `.env`: Fill in necessary environment variables
-
-#### Step 3: 🏃‍♂️ Running the Project
-
-- Development Mode: `pnpm start:dev`
-- Building: `pnpm build`
-- Production Mode: Set `NODE_ENV="production"` in `.env` then `pnpm build && pnpm start:prod`
-
-## 🤝 Feedback and Contributions
-
-We'd love to hear your feedback and suggestions for further improvements. Feel free to contribute and join us in making backend development cleaner and faster!
-
-🎉 Happy coding!
-
-## 📁 Folder Structure
-
-```code
-├── biome.json
-├── Dockerfile
-├── LICENSE
-├── package.json
-├── pnpm-lock.yaml
-├── README.md
-├── src
-│   ├── api
-│   │   ├── healthCheck
-│   │   │   ├── __tests__
-│   │   │   │   └── healthCheckRouter.test.ts
-│   │   │   └── healthCheckRouter.ts
-│   │   └── user
-│   │       ├── __tests__
-│   │       │   ├── userRouter.test.ts
-│   │       │   └── userService.test.ts
-│   │       ├── userController.ts
-│   │       ├── userModel.ts
-│   │       ├── userRepository.ts
-│   │       ├── userRouter.ts
-│   │       └── userService.ts
-│   ├── api-docs
-│   │   ├── __tests__
-│   │   │   └── openAPIRouter.test.ts
-│   │   ├── openAPIDocumentGenerator.ts
-│   │   ├── openAPIResponseBuilders.ts
-│   │   └── openAPIRouter.ts
-│   ├── common
-│   │   ├── __tests__
-│   │   │   ├── errorHandler.test.ts
-│   │   │   └── requestLogger.test.ts
-│   │   ├── middleware
-│   │   │   ├── errorHandler.ts
-│   │   │   ├── rateLimiter.ts
-│   │   │   └── requestLogger.ts
-│   │   ├── models
-│   │   │   └── serviceResponse.ts
-│   │   └── utils
-│   │       ├── commonValidation.ts
-│   │       ├── envConfig.ts
-│   │       └── httpHandlers.ts
-│   ├── index.ts
-│   └── server.ts
-├── tsconfig.json
-└── vite.config.mts
+```text
+src/
+├── api/                  # Features da API
+│   ├── healthCheck/      # GET /health-check
+│   └── user/             # Exemplo completo de CRUD
+│       ├── __tests__/
+│       ├── userController.ts   # Recebe a requisição e responde
+│       ├── userModel.ts        # Schemas Zod e tipos
+│       ├── userRepository.ts   # Acesso aos dados
+│       ├── userRouter.ts       # Rotas + registro no OpenAPI
+│       └── userService.ts      # Regras de negócio
+├── api-docs/             # Geração do OpenAPI e Swagger UI
+├── common/
+│   ├── middleware/       # Error handler, rate limiter, request logger
+│   ├── models/           # ServiceResponse (formato padrão de resposta)
+│   └── utils/            # Env, validação, logger, helpers HTTP
+├── index.ts              # Inicialização e graceful shutdown
+└── server.ts             # Montagem do app Express
 ```
+
+## 🧩 Criando um novo projeto a partir do Express API Base
+
+1. Clone o repositório com o nome do novo projeto.
+2. Troque `name`, `description` e `repository` no `package.json`, e o `title` em `src/api-docs/openAPIDocumentGenerator.ts`.
+3. Use `src/api/user/` como modelo para as suas features: copie a pasta, renomeie e registre o router em `src/server.ts` e o registry em `openAPIDocumentGenerator.ts`.
+4. Apague o que não for usar (inclusive a feature `user`, se for só exemplo).
+
+## 🐳 Docker
+
+```bash
+docker build -t express-api-base .
+docker run -p 8080:8080 --env-file .env express-api-base
+```
+
+## 🙏 Créditos
+
+Baseado no [express-typescript](https://github.com/edwinhern/express-typescript), de Edwin Hernandez, sob licença MIT.
+
+## 📄 Licença
+
+[MIT](LICENSE)
